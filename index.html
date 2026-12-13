@@ -446,7 +446,13 @@
 const HER_NAME = new URLSearchParams(location.search).get('name') || 'Maidam Ji';
 const SEAL_LETTER = 'V'; // the initial pressed into the wax seal (yours)
 const SONG_YOUTUBE_ID = 'KBIq11mNB0I'; // Malang (Title Track), official T-Series video. Swap the ID for any other song.
-const SONG_START_AT = 0;               // seconds into the song to start from
+// Seconds into the song to start from. You can also test a time from the link: ?start=75 (seconds) or ?start=1:15
+const SONG_START_AT = (() => {
+  const v = new URLSearchParams(location.search).get('start');
+  if (!v) return 0;
+  const [m, sec] = v.includes(':') ? v.split(':').map(Number) : [0, Number(v)];
+  return Math.max(0, (m * 60 + sec) || 0);
+})();
 
 const LETTER = [
   "I know I messed up, and I'm truly, truly sorry. 🥺",
@@ -798,8 +804,12 @@ if (SONG_YOUTUBE_ID) {
   tag.onerror = () => { ytFailed = true; if (wantSong) startMusicBox(); };
   document.head.appendChild(tag);
 }
+let songStarted = false;
 function playSong() {
-  yt.unMute(); yt.playVideo(); songOn = true; musicBtn.classList.add('playing');
+  yt.unMute();
+  if (!songStarted && SONG_START_AT) yt.seekTo(SONG_START_AT, true);
+  songStarted = true;
+  yt.playVideo(); songOn = true; musicBtn.classList.add('playing');
   // if it hasn't started in 4s (blocked/offline), use the music box instead
   setTimeout(() => { if (!ytFailed && yt.getPlayerState && yt.getPlayerState() !== YT.PlayerState.PLAYING && songOn && !musicOn) { ytFailed = true; startMusicBox(); } }, 4000);
 }
