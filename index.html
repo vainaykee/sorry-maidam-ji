@@ -446,10 +446,10 @@
 const HER_NAME = new URLSearchParams(location.search).get('name') || 'Maidam Ji';
 const SEAL_LETTER = 'V'; // the initial pressed into the wax seal (yours)
 const SONG_YOUTUBE_ID = 'KBIq11mNB0I'; // Malang (Title Track), official T-Series video. Swap the ID for any other song.
-// Seconds into the song to start from. You can also test a time from the link: ?start=75 (seconds) or ?start=1:15
+// Seconds into the song to start from (default 1:30). You can override it from the link: ?start=75 (seconds) or ?start=1:15
 const SONG_START_AT = (() => {
   const v = new URLSearchParams(location.search).get('start');
-  if (!v) return 0;
+  if (!v) return 90; // default: 1:30, where the chorus starts
   const [m, sec] = v.includes(':') ? v.split(':').map(Number) : [0, Number(v)];
   return Math.max(0, (m * 60 + sec) || 0);
 })();
@@ -562,7 +562,7 @@ function go(id) {
 
 /* intro */
 document.getElementById('beginBtn').addEventListener('click', e => {
-  startMusic();
+  if (!userStopped && !songOn && !musicOn) startMusic();
   burst(e.clientX, e.clientY, 40, true);
   go('s1');
 });
@@ -785,38 +785,44 @@ function schedule() {
   for (let b = 0; b < MELODY.length / 8; b++) CHORDS[b % 4].forEach(f => tone(f, start + b * 8 * step, 8 * step + .6, .025, 'triangle'));
   musicTimer = setTimeout(schedule, MELODY.length * step * 1000 - 60);
 }
-/* ---------- YouTube song (falls back to the music box if it can't play) ---------- */
-let yt = null, ytReady = false, ytFailed = !SONG_YOUTUBE_ID, wantSong = false, songOn = false;
+/* ---------- YouTube song (falls back to the music box if it can't play) ----------
+   It tries to start as soon as the page opens. Most phones block sound until the
+   first tap, so it also starts on her very first tap anywhere on the page. */
+let yt = null, ytReady = false, ytFailed = !SONG_YOUTUBE_ID, wantSong = false, songOn = false, userStopped = false, songStarted = false;
 if (SONG_YOUTUBE_ID) {
   window.onYouTubeIframeAPIReady = () => {
     yt = new YT.Player('yt', {
       width: 2, height: 2, videoId: SONG_YOUTUBE_ID,
       playerVars: { autoplay: 0, controls: 0, playsinline: 1, loop: 1, playlist: SONG_YOUTUBE_ID, start: SONG_START_AT, rel: 0 },
       events: {
-        onReady: () => { ytReady = true; yt.setVolume(80); if (wantSong) playSong(); },
-        onStateChange: e => { if (e.data === YT.PlayerState.PLAYING) { if (!wantSong) return yt.pauseVideo(); songOn = true; stopMusicBox(); musicBtn.classList.add('playing'); } },
-        onError: () => { ytFailed = true; if (wantSong) startMusicBox(); },
+        onReady: () => { ytReady = true; yt.setVolume(85); if (!userStopped) { wantSong = true; playSong(false); } },
+        onStateChange: e => {
+          if (e.data !== YT.PlayerState.PLAYING) return;
+          if (!wantSong) return yt.pauseVideo();
+          songOn = true; stopMusicBox(); musicBtn.classList.add('playing');
+        },
+        onError: () => { ytFailed = true; if (wantSong && audio) startMusicBox(); },
       },
     });
   };
   const tag = document.createElement('script');
   tag.src = 'https://www.youtube.com/iframe_api';
-  tag.onerror = () => { ytFailed = true; if (wantSong) startMusicBox(); };
+  tag.onerror = () => { ytFailed = true; if (wantSong && audio) startMusicBox(); };
   document.head.appendChild(tag);
 }
-let songStarted = false;
-function playSong() {
+function playSong(fromTap) {
   yt.unMute();
   if (!songStarted && SONG_START_AT) yt.seekTo(SONG_START_AT, true);
   songStarted = true;
-  yt.playVideo(); songOn = true; musicBtn.classList.add('playing');
-  // if it hasn't started in 4s (blocked/offline), use the music box instead
-  setTimeout(() => { if (!ytFailed && yt.getPlayerState && yt.getPlayerState() !== YT.PlayerState.PLAYING && songOn && !musicOn) { ytFailed = true; startMusicBox(); } }, 4000);
+  yt.playVideo();
+  // after a real tap: if the song still hasn't started in 4s (blocked/offline), play the music box instead
+  if (fromTap) setTimeout(() => { if (wantSong && !songOn && !musicOn) { ytFailed = true; startMusicBox(); } }, 4000);
 }
-function startMusic() {
+function startMusic() { // call from a tap
   wantSong = true;
+  if (!audio) initAudio(); // unlock audio during the tap, in case the music box is needed later
   if (ytFailed) return startMusicBox();
-  if (ytReady) playSong(); // otherwise it starts as soon as the player is ready
+  if (ytReady) playSong(true);
 }
 function stopMusic() {
   wantSong = false; songOn = false;
@@ -829,8 +835,14 @@ function startMusicBox() {
   if (!audio) initAudio();
   audio.resume(); musicOn = true; musicBtn.classList.add('playing'); schedule();
 }
-function stopMusicBox() { musicOn = false; clearTimeout(musicTimer); audio && audio.suspend(); }
-musicBtn.addEventListener('click', () => (songOn || musicOn) ? stopMusic() : startMusic());
+function stopMusicBox() { musicOn = false; clearTimeout(musicTimer); audio && audio.state === 'running' && audio.suspend(); }
+// first tap / key anywhere starts the song (except the music button, which has its own toggle)
+function firstTouch(e) {
+  if (musicBtn.contains(e.target)) return;
+  if (!userStopped && !songOn && !musicOn) startMusic();
+}
+['pointerdown', 'touchstart', 'keydown'].forEach(ev => addEventListener(ev, firstTouch, { capture: true, passive: true }));
+musicBtn.addEventListener('click', () => { if (songOn || musicOn) { userStopped = true; stopMusic(); } else { userStopped = false; startMusic(); } });
 </script>
 </body>
 </html>
