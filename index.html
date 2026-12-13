@@ -446,10 +446,10 @@
 const HER_NAME = new URLSearchParams(location.search).get('name') || 'Maidam Ji';
 const SEAL_LETTER = 'V'; // the initial pressed into the wax seal (yours)
 const SONG_YOUTUBE_ID = 'KBIq11mNB0I'; // Malang (Title Track), official T-Series video. Swap the ID for any other song.
-// Seconds into the song to start from (default 1:30). You can override it from the link: ?start=75 (seconds) or ?start=1:15
+// Seconds into the song to start from (default 0:00). You can override it from the link: ?start=75 (seconds) or ?start=1:15
 const SONG_START_AT = (() => {
   const v = new URLSearchParams(location.search).get('start');
-  if (!v) return 90; // default: 1:30, where the chorus starts
+  if (!v) return 0; // default: the beginning, where "Kafir raaton..." starts
   const [m, sec] = v.includes(':') ? v.split(':').map(Number) : [0, Number(v)];
   return Math.max(0, (m * 60 + sec) || 0);
 })();
