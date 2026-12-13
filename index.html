@@ -4,10 +4,10 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>For You 💌</title>
-<meta name="description" content="A little letter, from my heart to yours." />
+<meta name="description" content="A little sorry, from your idiot best friend." />
 <meta name="theme-color" content="#12051a" />
 <meta property="og:title" content="Someone has a letter for you 💌" />
-<meta property="og:description" content="Open it with your heart ✨" />
+<meta property="og:description" content="Open it, bestie ✨" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
@@ -248,6 +248,7 @@
   }
   .letter::-webkit-scrollbar { width: 5px; }
   .letter::-webkit-scrollbar-thumb { background: #f3bfd3; border-radius: 6px; }
+  .letter h2 .her-name { margin-left: .3em; }
   .letter h2 { font-family: 'Great Vibes', cursive; font-weight: 400; font-size: 2.6rem; color: var(--magenta); margin-bottom: 8px; line-height: 1.2; }
   .letter p {
     font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 600;
@@ -346,6 +347,7 @@
 <div class="vignette"></div>
 <div class="grain"></div>
 <canvas id="fx"></canvas>
+<div id="ytWrap" style="position:fixed;left:0;bottom:0;width:2px;height:2px;opacity:.01;pointer-events:none;z-index:0;overflow:hidden"><div id="yt"></div></div>
 
 <button class="music" id="musicBtn" aria-label="Toggle music"><span class="bar"></span><span class="bar"></span><span class="bar"></span></button>
 <div class="progress" id="progress"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
@@ -358,13 +360,13 @@
     <defs><linearGradient id="ecgGrad" x1="0" x2="1"><stop offset="0" stop-color="#ffd58a" stop-opacity="0"/><stop offset=".3" stop-color="#ffd58a"/><stop offset=".6" stop-color="#ff4f8b"/><stop offset="1" stop-color="#ff4f8b" stop-opacity="0"/></linearGradient></defs>
     <path d="M0 50 H110 L125 50 L135 30 L145 70 L158 8 L172 86 L184 50 H226 C219 39 223 22 241 22 C252 22 259 29 262 37 C265 29 272 22 283 22 C301 22 305 39 298 50 L262 84 L226 50 M298 50 H420"/>
   </svg>
-  <p class="sub">My heart has been beating a little out of tune since you got upset.<br/>Turn your sound on 🎧</p>
-  <div class="begin-ring"><button class="btn gold" id="beginBtn">Open my heart ✨</button></div>
+  <p class="sub">Nothing feels right since you got upset with me.<br/>Turn your sound on 🎧</p>
+  <div class="begin-ring"><button class="btn gold" id="beginBtn">Open it, bestie ✨</button></div>
 </section>
 
 <!-- Scene 1 : Envelope -->
 <section class="scene" id="s1">
-  <p class="eyebrow">sealed with love</p>
+  <p class="eyebrow">sealed with a big sorry</p>
   <h1 class="shimmer" style="font-size: clamp(2.6rem, 9vw, 4.4rem);">A letter for you</h1>
   <div class="envelope-wrap" id="envelopeWrap">
     <div class="envelope" id="envelope">
@@ -380,9 +382,9 @@
 <section class="scene" id="s2">
   <div class="glass letter" id="letter">
     <button class="skip" id="skipBtn">skip ›</button>
-    <h2>My dearest&nbsp;<span class="her-name">Maidam Ji</span>,</h2>
+    <h2>Dear bestie <span class="her-name">Maidam Ji</span>,</h2>
     <div id="letterBody"></div>
-    <div class="sign" id="sign">— forever yours, the idiot who loves you 💕</div>
+    <div class="sign" id="sign">— your idiot best friend, forever 🤝</div>
     <div class="letter-actions" id="letterActions">
       <button class="btn" id="toReasons">There's more… 💌</button>
     </div>
@@ -391,8 +393,8 @@
 
 <!-- Scene 3 : Reasons -->
 <section class="scene" id="s3">
-  <p class="eyebrow">six tiny secrets</p>
-  <h1 class="shimmer" style="font-size: clamp(2.4rem, 9vw, 4rem);">Why it's always you</h1>
+  <p class="eyebrow">six true facts</p>
+  <h1 class="shimmer" style="font-size: clamp(2.4rem, 9vw, 4rem);">Why you're my favourite person</h1>
   <div class="cards" id="cards"></div>
   <p class="counter" id="counter">tap each heart · 0 / 6</p>
   <div class="reasons-next" id="reasonsNext">
@@ -404,7 +406,7 @@
 <section class="scene" id="s4">
   <div class="glass">
     <div class="teddy" id="teddy">🧸</div>
-    <h2 class="question">So, my <em>love</em>…<br/>will you forgive me?</h2>
+    <h2 class="question">So, my <em>bestie</em>…<br/>will you forgive me?</h2>
     <div class="choices">
       <button class="btn" id="yesBtn">Yes, I forgive you 💖</button>
       <button class="btn ghost" id="noBtn">No 😤</button>
@@ -423,15 +425,15 @@
     </div>
   </div>
   <div class="glass promise-card">
-    <h3>My pinky promises to you</h3>
+    <h3>My best-friend promises</h3>
     <ul class="promise-list" id="promises">
       <li>I'll listen more and argue less</li>
-      <li>I'll never let you sleep upset</li>
-      <li>Unlimited hugs, on demand 🤗</li>
+      <li>I'll never let a fight stay overnight</li>
+      <li>Unlimited memes and voice notes, on demand 😂</li>
       <li>Your favourite treat is on me, today 🍫</li>
-      <li>I'll love you a little more every single day</li>
+      <li>I'll always have your back, no matter what</li>
     </ul>
-    <p class="hug">Now come here, let me hug you 🫂</p>
+    <p class="hug">Best friends forever 🤞</p>
     <button class="replay" id="replay">↺ watch again</button>
   </div>
 </section>
@@ -443,29 +445,31 @@
    ============================================================ */
 const HER_NAME = new URLSearchParams(location.search).get('name') || 'Maidam Ji';
 const SEAL_LETTER = 'V'; // the initial pressed into the wax seal (yours)
+const SONG_YOUTUBE_ID = 'KBIq11mNB0I'; // Malang (Title Track), official T-Series video. Swap the ID for any other song.
+const SONG_START_AT = 0;               // seconds into the song to start from
 
 const LETTER = [
   "I know I messed up, and I'm truly, truly sorry. 🥺",
-  "Seeing you upset hurts me more than anything in this world, especially knowing that I'm the reason behind it.",
-  "You deserve all the patience, care and softness I have, and I didn't give you that. That was wrong of me.",
-  "I'm not making excuses. I just want you to know that I understand, I'm learning, and I'll do better.",
-  "Without your smile, my whole world feels grey. Please let me bring it back? 🌸",
+  "You're the one person who always gets me, and knowing that I'm the reason you're upset feels terrible.",
+  "You've always been there for me, through every silly problem and every bad day, and I didn't treat you the way a best friend should. That was wrong of me.",
+  "I'm not making excuses. I understand, I'm learning, and I'll do better.",
+  "Life is honestly so boring without our chats, our jokes and your nonstop teasing. Please don't stay angry? 🌸",
 ];
 
 const REASONS = [
   ["😊", "Your smile fixes my worst days instantly"],
-  ["🌙", "Talking to you late at night is my favourite thing"],
-  ["😤", "Even your angry face is unfairly cute"],
+  ["🌙", "Our late-night chats are the best part of my day"],
+  ["😤", "Even your angry face makes me laugh (sorry 🙈)"],
   ["🫶", "You care about everyone so deeply"],
   ["🤭", "Your laugh is literally my favourite sound"],
-  ["🏡", "With you, anywhere feels like home"],
+  ["🍕", "You make even the most boring day fun"],
 ];
 
 const PLEADS = [
   "Are you sure? 🥺",
-  "Think again, my love… 🙏",
-  "Pleaseeee? I'll get you chocolates 🍫",
-  "My heart is breaking into pieces 💔",
+  "Think again, bestie… 🙏",
+  "Pleaseeee? Treat is on me 🍫",
+  "Who will I annoy now? 😭",
   "Even the No button is running away from you 😅",
   "Okay, I'll keep asking forever 😌",
   "Just press Yes na 🥹💖",
@@ -775,13 +779,48 @@ function schedule() {
   for (let b = 0; b < MELODY.length / 8; b++) CHORDS[b % 4].forEach(f => tone(f, start + b * 8 * step, 8 * step + .6, .025, 'triangle'));
   musicTimer = setTimeout(schedule, MELODY.length * step * 1000 - 60);
 }
+/* ---------- YouTube song (falls back to the music box if it can't play) ---------- */
+let yt = null, ytReady = false, ytFailed = !SONG_YOUTUBE_ID, wantSong = false, songOn = false;
+if (SONG_YOUTUBE_ID) {
+  window.onYouTubeIframeAPIReady = () => {
+    yt = new YT.Player('yt', {
+      width: 2, height: 2, videoId: SONG_YOUTUBE_ID,
+      playerVars: { autoplay: 0, controls: 0, playsinline: 1, loop: 1, playlist: SONG_YOUTUBE_ID, start: SONG_START_AT, rel: 0 },
+      events: {
+        onReady: () => { ytReady = true; yt.setVolume(80); if (wantSong) playSong(); },
+        onStateChange: e => { if (e.data === YT.PlayerState.PLAYING) { if (!wantSong) return yt.pauseVideo(); songOn = true; stopMusicBox(); musicBtn.classList.add('playing'); } },
+        onError: () => { ytFailed = true; if (wantSong) startMusicBox(); },
+      },
+    });
+  };
+  const tag = document.createElement('script');
+  tag.src = 'https://www.youtube.com/iframe_api';
+  tag.onerror = () => { ytFailed = true; if (wantSong) startMusicBox(); };
+  document.head.appendChild(tag);
+}
+function playSong() {
+  yt.unMute(); yt.playVideo(); songOn = true; musicBtn.classList.add('playing');
+  // if it hasn't started in 4s (blocked/offline), use the music box instead
+  setTimeout(() => { if (!ytFailed && yt.getPlayerState && yt.getPlayerState() !== YT.PlayerState.PLAYING && songOn && !musicOn) { ytFailed = true; startMusicBox(); } }, 4000);
+}
 function startMusic() {
+  wantSong = true;
+  if (ytFailed) return startMusicBox();
+  if (ytReady) playSong(); // otherwise it starts as soon as the player is ready
+}
+function stopMusic() {
+  wantSong = false; songOn = false;
+  if (yt && ytReady) yt.pauseVideo();
+  stopMusicBox();
+  musicBtn.classList.remove('playing');
+}
+function startMusicBox() {
   if (musicOn) return;
   if (!audio) initAudio();
   audio.resume(); musicOn = true; musicBtn.classList.add('playing'); schedule();
 }
-function stopMusic() { musicOn = false; clearTimeout(musicTimer); audio && audio.suspend(); musicBtn.classList.remove('playing'); }
-musicBtn.addEventListener('click', () => musicOn ? stopMusic() : startMusic());
+function stopMusicBox() { musicOn = false; clearTimeout(musicTimer); audio && audio.suspend(); }
+musicBtn.addEventListener('click', () => (songOn || musicOn) ? stopMusic() : startMusic());
 </script>
 </body>
 </html>
